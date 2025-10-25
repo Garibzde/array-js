@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <title>Document</title>
+    </head>
+    <body>
+        <div id="task-1"></div>
+        <div>
+            <input type="text" id="input-2"/>
+            <button onclick="tap()">Ok</button>
+            <p id="t-2"></p>
+        </div>
+        <div id="task-3"></div>
+        <div id="task-4"></div>
+        <div id="task-5"></div>
+        <div>
+            <input type="text" id="input-5" />
+            <button onclick="rengDeyisdir()">Ok</button>
+            <p id="t-5"></p>
+
+        </div>
+
+        <script>
+
+            const task1=document.getElementById('task-1');
+            let arr =['Garib','Ulvi','Sebuhi','Kenan','Cavidan','Polad','Hikmet'];
+            let kod= '<ul>'
+            for (let i = 0; i <arr.length; i++) {
+                kod+=`<li>${arr[i]}</li>`
+                
+            }
+            kod+='</ul>'
+            task1.innerHTML=kod;
+            // <-------------------------------------------------------->
+            // <task-2>
+                const input2 = document.getElementById('input-2');
+                const  t2= document.getElementById('t-2');
+
+                let arr2=['Garib']
+
+                function tap() {
+                    arr2.unshift(input2.value);
+                    arr2.push(input2.value);
+                    t2.innerHTML=arr2
+                }
+
+                // <------------------------------------------------------------->
+                // task-3
+                const task3 = document.getElementById('task-3');
+                const task4 = document.getElementById('task-4');
+
+                let arr3=new Array(2,5,-2,3,5,1,-6,9,-9)
+                
+                arr3.sort((a,b)=>a-b)
+                task3.innerHTML=arr3
+
+            //    arr3.sort(function(a,b){return b-a})
+                arr3.sort((a,b)=>b-a)
+                task4.innerHTML=arr3
+            // <--------------------------------------------------------------------->
+            const task5 = document.getElementById('task-5');            
+            let word='garib';
+            let arr4=[];
+
+            for (let i = 0; i < 5; i++) {
+                let newWord=''
+
+                for (let j = 0; j <5; j++) {
+                    if (i===j) {
+
+                        newWord+=word[j].toUpperCase();
+
+                    }else{
+
+                        newWord+=word[j];
+                    }
+
+                    
+                }
+                arr4.push(newWord)
+
+            }
+
+               task5.innerHTML=arr4.join('<br>');
+
+            // <---------------------------------------------------------------->
+            const soz=document.getElementById('input-5');
+            const t5=document.getElementById('t-5');
+            
+            
+            function rengDeyisdir() {
+                let sonuncu='';
+                for (let i = 0; i <soz.value.length; i++) {
+                    
+                    let color=`rgb( ${Math.round(Math.random()*256)} ,
+                                    ${Math.round(Math.random()*256)},
+                                    ${Math.round(Math.random()*256)})`;
+                    sonuncu+=`<span style="color:${color}" >${soz.value[i]}</span>`
+                    
+                }
+                t5.innerHTML=sonuncu;
+            }
+                
+
+        </script>
+    </body>
+</html>
